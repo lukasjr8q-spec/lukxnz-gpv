@@ -1,0 +1,146 @@
+/* LUKXNZ - custom DualSense-style overlay for legacy Gamepad Viewer
+   Upload lukxnz-dualsense.webp and this CSS to the SAME public folder.
+   Then replace the image URL below with the direct public URL of the WEBP file.
+*/
+
+.controller.custom {
+  width: 1535px;
+  height: 1024px;
+  background-image: url("https://YOUR-IMAGE-DIRECT-URL/lukxnz-dualsense.webp");
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 1535px 1024px;
+  position: relative;
+}
+
+/* Keep the artwork visible when the controller disconnects. */
+.custom.disconnected { background-image: url("https://YOUR-IMAGE-DIRECT-URL/lukxnz-dualsense.webp"); }
+.custom.disconnected div { display: none; }
+
+/* Interactive overlays: transparent at rest; green feedback when pressed. */
+.custom .button,
+.custom .face,
+.custom .bumper,
+.custom .trigger,
+.custom .back,
+.custom .start {
+  background: transparent !important;
+  box-shadow: none;
+}
+
+.custom .triggers {
+  position: absolute;
+  left: 350px;
+  top: 80px;
+  width: 835px;
+  height: 115px;
+}
+.custom .trigger {
+  width: 95px;
+  height: 115px;
+  opacity: 0;
+  border-radius: 28px;
+}
+.custom .trigger.left { float: left; }
+.custom .trigger.right { float: right; }
+.custom .trigger.pressed {
+  opacity: .42;
+  background: rgba(40, 255, 155, .48) !important;
+  box-shadow: 0 0 24px rgba(40, 255, 155, .9);
+}
+
+.custom .bumpers {
+  position: absolute;
+  left: 350px;
+  top: 62px;
+  width: 835px;
+  height: 45px;
+}
+.custom .bumper {
+  width: 100px;
+  height: 42px;
+  opacity: 0;
+  border-radius: 18px;
+}
+.custom .bumper.left { float: left; }
+.custom .bumper.right { float: right; }
+.custom .bumper.pressed {
+  opacity: .48;
+  background: rgba(40, 255, 155, .55) !important;
+  box-shadow: 0 0 20px rgba(40, 255, 155, .95);
+}
+
+/* D-pad: positions aligned to the supplied 1535 x 1024 artwork. */
+.custom .dpad {
+  position: absolute;
+  left: 145px;
+  top: 185px;
+  width: 310px;
+  height: 290px;
+}
+.custom .face { position: absolute; opacity: 0; }
+.custom .face.up, .custom .face.down { width: 100px; height: 105px; left: 105px; }
+.custom .face.up { top: 0; }
+.custom .face.down { bottom: 0; }
+.custom .face.left, .custom .face.right { width: 105px; height: 100px; top: 95px; }
+.custom .face.left { left: 0; }
+.custom .face.right { right: 0; }
+.custom .face.pressed {
+  opacity: .48;
+  background: rgba(40, 255, 155, .58) !important;
+  border-radius: 28px;
+  box-shadow: 0 0 18px rgba(40, 255, 155, .9);
+}
+
+/* Face buttons: triangle, square, circle and cross. */
+.custom .abxy {
+  position: absolute;
+  left: 1060px;
+  top: 135px;
+  width: 390px;
+  height: 365px;
+}
+.custom .button {
+  position: absolute;
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  opacity: 0;
+}
+.custom .button.pressed {
+  opacity: .48;
+  background: rgba(40, 255, 155, .58) !important;
+  box-shadow: 0 0 24px rgba(40, 255, 155, .95), inset 0 0 12px rgba(255,255,255,.7);
+}
+/* GPV legacy button classes: a/b/x/y follow the viewer's internal mapping. */
+.custom .a { left: 145px; top: 245px; }
+.custom .b { left: 265px; top: 125px; }
+.custom .x { left: 25px; top: 125px; }
+.custom .y { left: 145px; top: 5px; }
+
+/* Analog overlays move with the live stick input. */
+.custom .sticks {
+  position: absolute;
+  left: 405px;
+  top: 425px;
+  width: 725px;
+  height: 210px;
+}
+.custom .stick {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 5px solid rgba(35, 255, 160, .42);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,0,0,.05) 42%, rgba(25,255,150,.25) 68%, rgba(25,255,150,.05) 100%);
+  box-shadow: 0 0 14px rgba(30,255,150,.45);
+}
+.custom .stick.left { left: 0; top: 0; }
+.custom .stick.right { right: 0; top: 0; }
+.custom .stick.pressed { border-color: rgba(110,255,190,.95); box-shadow: 0 0 25px rgba(30,255,150,.9); }
+
+/* Menu / touchpad / system indicators remain visually unobtrusive. */
+.custom .arrows { position: absolute; left: 690px; top: 580px; width: 160px; height: 70px; }
+.custom .back, .custom .start { width: 55px; height: 55px; opacity: 0; }
+.custom .back.pressed, .custom .start.pressed { opacity: .35; background: rgba(40,255,155,.5) !important; border-radius: 12px; }
+.custom .quadrant { display: none; }
