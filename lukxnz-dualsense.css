@@ -6,7 +6,7 @@
 .controller.custom {
   width: 1535px;
   height: 1024px;
-  background-image: url("file:///C:/Users/User/Downloads/lukxnz-dualsense.webp");
+  background-image: url("https://raw.githubusercontent.com/lukasjr8q-spec/lukxnz-gpv/main/lukxnz-dualsense.webp");
   background-repeat: no-repeat;
   background-position: 0 0;
   background-size: 1535px 1024px;
@@ -14,7 +14,7 @@
 }
 
 /* Keep the artwork visible when the controller disconnects. */
-.custom.disconnected { background-image: url("https://YOUR-IMAGE-DIRECT-URL/lukxnz-dualsense.webp"); }
+.custom.disconnected { background-image: url("https://raw.githubusercontent.com/lukasjr8q-spec/lukxnz-gpv/main/lukxnz-dualsense.webp"); }
 .custom.disconnected div { display: none; }
 
 /* Interactive overlays: transparent at rest; green feedback when pressed. */
