@@ -3,7 +3,7 @@
    Then replace the image URL below with the direct public URL of the WEBP file.
 */
 
-.controller.custom {
+.custom {
   width: 1535px;
   height: 1024px;
   background-image: url("https://raw.githubusercontent.com/lukasjr8q-spec/lukxnz-gpv/main/lukxnz-dualsense.webp");
