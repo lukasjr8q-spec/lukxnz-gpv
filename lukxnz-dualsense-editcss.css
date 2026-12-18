@@ -1,23 +1,71 @@
+ /*
+ LUKXNZ DualSense - CSS COMPLETO para Gamepad Viewer (editcss=)
+ Base: skin DualSense / PhilipBry (.ds4)
+ Arte principal: lukxnz-dualsense.webp
+ Este arquivo substitui o CSS parcial de ajuste.
+*/
+
+html, body {
+  background: transparent !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Controle inteiro: reduzido e centralizado para evitar cortes. */
+.controller.ds4 {
+  background-image: url("https://raw.githubusercontent.com/lukasjr8q-spec/lukxnz-gpv/main/lukxnz-dualsense.webp") !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: 794px auto !important;
+  width: 794px !important;
+  height: 639px !important;
+  margin: 32px 0 0 40px !important;
+  position: relative !important;
+  transform: scale(.90) !important;
+  transform-origin: top left !important;
+}
+.ds4 .quadrant { display: none !important; }
+
+/* ANALÃ“GICOS: a arte do prÃ³prio controle vira a superfÃ­cie mÃ³vel.
+   As posiÃ§Ãµes left/top nÃ£o usam !important para nÃ£o bloquear
+   o deslocamento que o Gamepad Viewer aplica durante o movimento. */
+.ds4 .sticks {
+  display: block !important;
+  position: absolute !important;
+  left: 209px !important;
+  top: 274px !important;
+  width: 375px !important;
+  height: 109px !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+}
+
+/* Cobrem as ilustraÃ§Ãµes fixas da imagem-base. Assim, quando a peÃ§a
+   mÃ³vel sair do centro, nÃ£o fica uma segunda cara parada por baixo. */
+.ds4 .sticks::before,
+.ds4 .sticks::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  width: 98px !important;
+  height: 98px !important;
+  border-radius: 50% !important;
   background: radial-gradient(circle, #090b0b 0%, #101414 72%, #171b1b 100%) !important;
   box-shadow: inset 0 2px 5px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.8) !important;
   z-index: 0 !important;
   pointer-events: none !important;
 }
+.ds4 .sticks::before { left: 6px !important; }
+.ds4 .sticks::after  { left: 266px !important; }
 
-.ds4 .sticks::before {
-  left: 6px !important;
-}
-
-.ds4 .sticks::after {
-  left: 266px !important;
-}
-
-/* O próprio desenho do analógico é recortado da imagem LUKXNZ.
-   Como fica no elemento .stick, acompanha o movimento do Gamepad Viewer. */
 .ds4 .stick {
+  display: block !important;
+  position: absolute !important;
   width: 98px !important;
   height: 98px !important;
-  background-image: url("https://raw.githubusercontent.com/lukasjr8q-spec/lukxnz-gpv/refs/heads/main/lukxnz-dualsense.webp") !important;
+  background-image: url("https://raw.githubusercontent.com/lukasjr8q-spec/lukxnz-gpv/main/lukxnz-dualsense.webp") !important;
   background-repeat: no-repeat !important;
   background-size: 794px auto !important;
   border: 0 !important;
@@ -28,23 +76,174 @@
   z-index: 2 !important;
   opacity: 1 !important;
 }
-
-/* Recortes correspondentes ao centro de cada desenho na arte original */
 .ds4 .stick.left {
-  left: 0 !important;
-  top: 0 !important;
+  left: 0;
+  top: 0;
   background-position: -219px -226px !important;
 }
-
 .ds4 .stick.right {
-  left: 260px !important;
+  left: 260px;
   right: auto !important;
-  top: 0 !important;
+  top: 0;
   background-position: -479px -226px !important;
 }
-
-/* Remove as bolinhas verdes da versão anterior */
 .ds4 .stick::after {
   content: none !important;
   display: none !important;
+}
+
+/* BOTÃ•ES DE AÃ‡ÃƒO: sÃ­mbolos jÃ¡ fazem parte da arte. */
+.ds4 .abxy {
+  position: absolute !important;
+  left: 548px !important;
+  top: 124px !important;
+  width: 202px !important;
+  height: 189px !important;
+}
+.ds4 .button {
+  position: absolute !important;
+  width: 54px !important;
+  height: 54px !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+}
+.ds4 .a { left: 75px !important; top: 127px !important; }
+.ds4 .b { left: 137px !important; top: 65px !important; }
+.ds4 .x { left: 13px !important; top: 65px !important; }
+.ds4 .y { left: 75px !important; top: 3px !important; }
+.ds4 .button.pressed {
+  opacity: 1 !important;
+  background: rgba(40,255,155,.22) !important;
+  box-shadow: 0 0 12px rgba(40,255,155,.95), inset 0 0 8px rgba(255,255,255,.8) !important;
+}
+
+/* DIRECIONAL */
+.ds4 .dpad {
+  position: absolute !important;
+  left: 75px !important;
+  top: 150px !important;
+  width: 160px !important;
+  height: 150px !important;
+}
+.ds4 .face {
+  position: absolute !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  opacity: 0 !important;
+}
+.ds4 .face.up, .ds4 .face.down {
+  width: 52px !important;
+  height: 54px !important;
+  left: 54px !important;
+}
+.ds4 .face.up { top: 0 !important; }
+.ds4 .face.down { bottom: 0 !important; }
+.ds4 .face.left, .ds4 .face.right {
+  width: 54px !important;
+  height: 52px !important;
+  top: 49px !important;
+}
+.ds4 .face.left { left: 0 !important; }
+.ds4 .face.right { right: 0 !important; }
+.ds4 .face.pressed {
+  opacity: .72 !important;
+  background: rgba(40,255,155,.35) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 0 12px rgba(40,255,155,.85) !important;
+}
+
+/* OMBROS L1/R1 */
+.ds4 .bumpers {
+  position: absolute !important;
+  left: 181px !important;
+  top: 87px !important;
+  width: 432px !important;
+  height: 24px !important;
+}
+.ds4 .bumper {
+  width: 52px !important;
+  height: 22px !important;
+  background: transparent !important;
+  background-image: none !important;
+  border-radius: 10px !important;
+  opacity: 0 !important;
+}
+.ds4 .bumper.left { float: left !important; }
+.ds4 .bumper.right { float: right !important; margin-right: 0 !important; }
+.ds4 .bumper.pressed {
+  opacity: .75 !important;
+  background: rgba(40,255,155,.42) !important;
+  box-shadow: 0 0 12px rgba(40,255,155,.9) !important;
+}
+
+/* GATILHOS L2/R2 */
+.ds4 .triggers {
+  position: absolute !important;
+  left: 181px !important;
+  top: 96px !important;
+  width: 432px !important;
+  height: 60px !important;
+}
+.ds4 .trigger {
+  width: 52px !important;
+  height: 60px !important;
+  background: transparent !important;
+  background-image: none !important;
+  border-radius: 14px !important;
+  opacity: 0 !important;
+}
+.ds4 .trigger.left { float: left !important; }
+.ds4 .trigger.right { float: right !important; transform: none !important; }
+.ds4 .trigger.pressed {
+  opacity: .72 !important;
+  background: rgba(40,255,155,.35) !important;
+  box-shadow: 0 0 14px rgba(40,255,155,.85) !important;
+}
+
+/* TOUCHPAD / SHARE / OPTIONS */
+.ds4 .touchpad {
+  position: absolute !important;
+  left: 123px !important;
+  top: 105px !important;
+  width: 166px !important;
+  height: 86px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.ds4 .touchpad.pressed {
+  background: rgba(40,255,155,.12) !important;
+  box-shadow: inset 0 0 12px rgba(40,255,155,.55) !important;
+}
+.ds4 .arrows {
+  position: absolute !important;
+  left: 357px !important;
+  top: 355px !important;
+  width: 83px !important;
+  height: 36px !important;
+}
+.ds4 .back, .ds4 .start {
+  width: 24px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  opacity: 0 !important;
+}
+.ds4 .back.pressed, .ds4 .start.pressed {
+  opacity: .8 !important;
+  background: rgba(40,255,155,.4) !important;
+  border-radius: 7px !important;
+  box-shadow: 0 0 10px rgba(40,255,155,.8) !important;
+}
+
+/* NÃ£o intercepta os eventos do controle. */
+.ds4 .stick, .ds4 .button, .ds4 .face, .ds4 .bumper,
+.ds4 .trigger, .ds4 .touchpad, .ds4 .back, .ds4 .start {
+  pointer-events: none !important;
 }
