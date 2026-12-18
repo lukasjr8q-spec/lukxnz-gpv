@@ -1,23 +1,38 @@
-/* LUKXNZ - custom DualSense-style overlay for legacy Gamepad Viewer
-   Upload lukxnz-dualsense.webp and this CSS to the SAME public folder.
-   Then replace the image URL below with the direct public URL of the WEBP file.
-*/
+
+/* ==========================================
+   LUKXNZ - CUSTOM DUALSENSE SKIN
+   Gamepad Viewer - PlayStation 5
+   ========================================== */
+
+/* IMAGEM PRINCIPAL DO CONTROLE */
 
 .controller.custom {
   width: 1535px;
   height: 1024px;
+
   background-image: url("https://raw.githubusercontent.com/lukasjr8q-spec/lukxnz-gpv/main/lukxnz-dualsense.webp");
+
   background-repeat: no-repeat;
   background-position: 0 0;
   background-size: 1535px 1024px;
+
   position: relative;
 }
 
-/* Keep the artwork visible when the controller disconnects. */
-.controller.custom.disconnected { background-image: url("https://raw.githubusercontent.com/lukasjr8q-spec/lukxnz-gpv/main/lukxnz-dualsense.webp"); }
-.custom.disconnected div { display: none; }
+/* IMAGEM QUANDO DESCONECTADO */
 
-/* Interactive overlays: transparent at rest; green feedback when pressed. */
+.custom.disconnected {
+  background-image: url("https://raw.githubusercontent.com/lukasjr8q-spec/lukxnz-gpv/main/lukxnz-dualsense.webp");
+}
+
+.custom.disconnected div {
+  display: none;
+}
+
+/* ==========================================
+   EFEITOS DOS BOTÕES
+   ========================================== */
+
 .custom .button,
 .custom .face,
 .custom .bumper,
@@ -28,6 +43,8 @@
   box-shadow: none;
 }
 
+/* GATILHOS L2 / R2 */
+
 .custom .triggers {
   position: absolute;
   left: 350px;
@@ -35,19 +52,29 @@
   width: 835px;
   height: 115px;
 }
+
 .custom .trigger {
   width: 95px;
   height: 115px;
   opacity: 0;
   border-radius: 28px;
 }
-.custom .trigger.left { float: left; }
-.custom .trigger.right { float: right; }
+
+.custom .trigger.left {
+  float: left;
+}
+
+.custom .trigger.right {
+  float: right;
+}
+
 .custom .trigger.pressed {
   opacity: .42;
   background: rgba(40, 255, 155, .48) !important;
   box-shadow: 0 0 24px rgba(40, 255, 155, .9);
 }
+
+/* BOTÕES L1 / R1 */
 
 .custom .bumpers {
   position: absolute;
@@ -56,21 +83,32 @@
   width: 835px;
   height: 45px;
 }
+
 .custom .bumper {
   width: 100px;
   height: 42px;
   opacity: 0;
   border-radius: 18px;
 }
-.custom .bumper.left { float: left; }
-.custom .bumper.right { float: right; }
+
+.custom .bumper.left {
+  float: left;
+}
+
+.custom .bumper.right {
+  float: right;
+}
+
 .custom .bumper.pressed {
   opacity: .48;
   background: rgba(40, 255, 155, .55) !important;
   box-shadow: 0 0 20px rgba(40, 255, 155, .95);
 }
 
-/* D-pad: positions aligned to the supplied 1535 x 1024 artwork. */
+/* ==========================================
+   DIRECIONAL (D-PAD)
+   ========================================== */
+
 .custom .dpad {
   position: absolute;
   left: 145px;
@@ -78,13 +116,42 @@
   width: 310px;
   height: 290px;
 }
-.custom .face { position: absolute; opacity: 0; }
-.custom .face.up, .custom .face.down { width: 100px; height: 105px; left: 105px; }
-.custom .face.up { top: 0; }
-.custom .face.down { bottom: 0; }
-.custom .face.left, .custom .face.right { width: 105px; height: 100px; top: 95px; }
-.custom .face.left { left: 0; }
-.custom .face.right { right: 0; }
+
+.custom .face {
+  position: absolute;
+  opacity: 0;
+}
+
+.custom .face.up,
+.custom .face.down {
+  width: 100px;
+  height: 105px;
+  left: 105px;
+}
+
+.custom .face.up {
+  top: 0;
+}
+
+.custom .face.down {
+  bottom: 0;
+}
+
+.custom .face.left,
+.custom .face.right {
+  width: 105px;
+  height: 100px;
+  top: 95px;
+}
+
+.custom .face.left {
+  left: 0;
+}
+
+.custom .face.right {
+  right: 0;
+}
+
 .custom .face.pressed {
   opacity: .48;
   background: rgba(40, 255, 155, .58) !important;
@@ -92,7 +159,11 @@
   box-shadow: 0 0 18px rgba(40, 255, 155, .9);
 }
 
-/* Face buttons: triangle, square, circle and cross. */
+/* ==========================================
+   BOTÕES PLAYSTATION
+   X / CÍRCULO / QUADRADO / TRIÂNGULO
+   ========================================== */
+
 .custom .abxy {
   position: absolute;
   left: 1060px;
@@ -100,25 +171,100 @@
   width: 390px;
   height: 365px;
 }
+
 .custom .button {
   position: absolute;
   width: 105px;
   height: 105px;
   border-radius: 50%;
-  opacity: 0;
+  opacity: 1;
+  background: transparent !important;
+  box-shadow: none;
+  z-index: 5;
 }
-.custom .button.pressed {
-  opacity: .48;
-  background: rgba(40, 255, 155, .58) !important;
-  box-shadow: 0 0 24px rgba(40, 255, 155, .95), inset 0 0 12px rgba(255,255,255,.7);
-}
-/* GPV legacy button classes: a/b/x/y follow the viewer's internal mapping. */
-.custom .a { left: 145px; top: 245px; }
-.custom .b { left: 265px; top: 125px; }
-.custom .x { left: 25px; top: 125px; }
-.custom .y { left: 145px; top: 5px; }
 
-/* Analog overlays move with the live stick input. */
+/* SÍMBOLOS BRANCOS */
+
+.custom .button::after {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 54px;
+  font-weight: bold;
+  line-height: 1;
+
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .85);
+
+  pointer-events: none;
+}
+
+/* X - CRUZ */
+
+.custom .button.a::after {
+  content: "×";
+}
+
+/* CÍRCULO */
+
+.custom .button.b::after {
+  content: "○";
+}
+
+/* QUADRADO */
+
+.custom .button.x::after {
+  content: "□";
+}
+
+/* TRIÂNGULO */
+
+.custom .button.y::after {
+  content: "△";
+}
+
+/* POSIÇÕES DOS BOTÕES */
+
+.custom .a {
+  left: 145px;
+  top: 245px;
+}
+
+.custom .b {
+  left: 265px;
+  top: 125px;
+}
+
+.custom .x {
+  left: 25px;
+  top: 125px;
+}
+
+.custom .y {
+  left: 145px;
+  top: 5px;
+}
+
+/* EFEITO VERDE AO PRESSIONAR */
+
+.custom .button.pressed {
+  opacity: 1;
+  background: rgba(40, 255, 155, .48) !important;
+
+  box-shadow:
+    0 0 24px rgba(40, 255, 155, .95),
+    inset 0 0 12px rgba(255, 255, 255, .7);
+}
+
+/* ==========================================
+   ANALÓGICOS
+   ========================================== */
+
 .custom .sticks {
   position: absolute;
   left: 405px;
@@ -126,21 +272,68 @@
   width: 725px;
   height: 210px;
 }
+
 .custom .stick {
   position: absolute;
   width: 190px;
   height: 190px;
+
   border: 5px solid rgba(35, 255, 160, .42);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0,0,0,.05) 42%, rgba(25,255,150,.25) 68%, rgba(25,255,150,.05) 100%);
+
+  background: radial-gradient(
+    circle,
+    rgba(0,0,0,.05) 42%,
+    rgba(25,255,150,.25) 68%,
+    rgba(25,255,150,.05) 100%
+  );
+
   box-shadow: 0 0 14px rgba(30,255,150,.45);
 }
-.custom .stick.left { left: 0; top: 0; }
-.custom .stick.right { right: 0; top: 0; }
-.custom .stick.pressed { border-color: rgba(110,255,190,.95); box-shadow: 0 0 25px rgba(30,255,150,.9); }
 
-/* Menu / touchpad / system indicators remain visually unobtrusive. */
-.custom .arrows { position: absolute; left: 690px; top: 580px; width: 160px; height: 70px; }
-.custom .back, .custom .start { width: 55px; height: 55px; opacity: 0; }
-.custom .back.pressed, .custom .start.pressed { opacity: .35; background: rgba(40,255,155,.5) !important; border-radius: 12px; }
-.custom .quadrant { display: none; }
+.custom .stick.left {
+  left: 0;
+  top: 0;
+}
+
+.custom .stick.right {
+  right: 0;
+  top: 0;
+}
+
+.custom .stick.pressed {
+  border-color: rgba(110,255,190,.95);
+  box-shadow: 0 0 25px rgba(30,255,150,.9);
+}
+
+/* ==========================================
+   TOUCHPAD / OPTIONS / SHARE
+   ========================================== */
+
+.custom .arrows {
+  position: absolute;
+  left: 690px;
+  top: 580px;
+  width: 160px;
+  height: 70px;
+}
+
+.custom .back,
+.custom .start {
+  width: 55px;
+  height: 55px;
+  opacity: 0;
+}
+
+.custom .back.pressed,
+.custom .start.pressed {
+  opacity: .35;
+  background: rgba(40,255,155,.5) !important;
+  border-radius: 12px;
+}
+
+/* INDICADORES */
+
+.custom .quadrant {
+  display: none;
+}
