@@ -1,396 +1,252 @@
 
-/* ==========================================
-   LUKXNZ - CUSTOM DUALSENSE SKIN
-   Gamepad Viewer - PlayStation 5
-   ========================================== */
+/* =========================================
+   LUKXNZ - DUALSENSE CUSTOM SKIN
+   Base original: PhilipBry
+   Gamepad Viewer: editcss=
+   ========================================= */
 
-/* IMAGEM PRINCIPAL DO CONTROLE */
-
-.controller.custom {
-  width: 1535px;
-  height: 1024px;
-
-  background-image: url("https://raw.githubusercontent.com/lukasjr8q-spec/lukxnz-gpv/main/lukxnz-dualsense.webp");
-
-  background-repeat: no-repeat;
-  background-position: 0 0;
-  background-size: 1535px 1024px;
-
-  position: relative;
+/* FUNDO TRANSPARENTE */
+body {
+    background-color: rgba(0, 0, 0, 0);
+    margin: 0 auto;
+    overflow: hidden;
 }
 
-/* IMAGEM QUANDO DESCONECTADO */
-
-.custom.disconnected {
-  background-image: url("https://raw.githubusercontent.com/lukasjr8q-spec/lukxnz-gpv/main/lukxnz-dualsense.webp");
+/* IMAGEM PERSONALIZADA */
+.controller.ds4 {
+    background-image: url("https://raw.githubusercontent.com/lukasjr8q-spec/lukxnz-gpv/main/lukxnz-dualsense.webp");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 1000px 667px;
+    width: 1000px;
+    height: 667px;
+    margin: 0;
 }
 
-.custom.disconnected div {
-  display: none;
+/* ANALÓGICOS */
+.ds4 .sticks {
+    position: absolute;
+    width: 490px;
+    height: 150px;
+    left: 255px;
+    top: 270px;
 }
 
-/* ==========================================
-   EFEITOS DOS BOTÕES
-   ========================================== */
-
-.custom .button,
-.custom .face,
-.custom .bumper,
-.custom .trigger,
-.custom .back,
-.custom .start {
-  background: transparent !important;
-  box-shadow: none;
+.ds4 .stick {
+    width: 150px;
+    height: 150px;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 50%;
 }
 
-/* GATILHOS L2 / R2 */
-
-.custom .triggers {
-  position: absolute;
-  left: 350px;
-  top: 80px;
-  width: 835px;
-  height: 115px;
+.ds4 .stick.left {
+    left: 0;
+    top: 0;
 }
 
-.custom .trigger {
-  width: 95px;
-  height: 115px;
-  opacity: 0;
-  border-radius: 28px;
+.ds4 .stick.right {
+    left: 340px;
+    top: 0;
 }
 
-.custom .trigger.left {
-  float: left;
+.ds4 .stick.pressed {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 
-.custom .trigger.right {
-  float: right;
+/* BOTÕES PRINCIPAIS */
+.ds4 .abxy {
+    position: absolute;
+    width: 254px;
+    height: 238px;
+    left: 690px;
+    top: 88px;
 }
 
-.custom .trigger.pressed {
-  opacity: .42;
-  background: rgba(40, 255, 155, .48) !important;
-  box-shadow: 0 0 24px rgba(40, 255, 155, .9);
+.ds4 .button {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    background: transparent !important;
+    border: none;
+    border-radius: 50%;
+    opacity: 0;
 }
 
-/* BOTÕES L1 / R1 */
+/* X, CÍRCULO, QUADRADO E TRIÂNGULO
+   Os símbolos brancos já estão na imagem. */
 
-.custom .bumpers {
-  position: absolute;
-  left: 350px;
-  top: 62px;
-  width: 835px;
-  height: 45px;
+.ds4 .a {
+    left: 94px;
+    top: 159px;
 }
 
-.custom .bumper {
-  width: 100px;
-  height: 42px;
-  opacity: 0;
-  border-radius: 18px;
+.ds4 .b {
+    left: 172px;
+    top: 80px;
 }
 
-.custom .bumper.left {
-  float: left;
+.ds4 .x {
+    left: 16px;
+    top: 80px;
 }
 
-.custom .bumper.right {
-  float: right;
+.ds4 .y {
+    left: 94px;
+    top: 2px;
 }
 
-.custom .bumper.pressed {
-  opacity: .48;
-  background: rgba(40, 255, 155, .55) !important;
-  box-shadow: 0 0 20px rgba(40, 255, 155, .95);
+/* EFEITO AO PRESSIONAR */
+.ds4 .button.pressed {
+    opacity: 1;
+    background: rgba(40, 255, 155, 0.35) !important;
+    box-shadow:
+        0 0 18px rgba(40, 255, 155, 0.8),
+        inset 0 0 10px rgba(255, 255, 255, 0.45);
 }
 
-/* ==========================================
-   DIRECIONAL (D-PAD)
-   ========================================== */
-
-.custom .dpad {
-  position: absolute;
-  left: 145px;
-  top: 185px;
-  width: 310px;
-  height: 290px;
+/* DIRECIONAL */
+.ds4 .dpad {
+    position: absolute;
+    width: 165px;
+    height: 165px;
+    left: 85px;
+    top: 115px;
 }
 
-.custom .face {
-  position: absolute;
-  opacity: 0;
+.ds4 .face {
+    position: absolute;
+    background: transparent !important;
+    opacity: 0;
 }
 
-.custom .face.up,
-.custom .face.down {
-  width: 100px;
-  height: 105px;
-  left: 105px;
+.ds4 .face.up,
+.ds4 .face.down {
+    width: 50px;
+    height: 58px;
+    left: 57px;
 }
 
-.custom .face.up {
-  top: 0;
+.ds4 .face.up {
+    top: 0;
 }
 
-.custom .face.down {
-  bottom: 0;
+.ds4 .face.down {
+    bottom: 0;
 }
 
-.custom .face.left,
-.custom .face.right {
-  width: 105px;
-  height: 100px;
-  top: 95px;
+.ds4 .face.left,
+.ds4 .face.right {
+    width: 58px;
+    height: 50px;
+    top: 57px;
 }
 
-.custom .face.left {
-  left: 0;
+.ds4 .face.left {
+    left: 0;
 }
 
-.custom .face.right {
-  right: 0;
+.ds4 .face.right {
+    right: 0;
 }
 
-.custom .face.pressed {
-  opacity: .48;
-  background: rgba(40, 255, 155, .58) !important;
-  border-radius: 28px;
-  box-shadow: 0 0 18px rgba(40, 255, 155, .9);
+.ds4 .face.pressed {
+    opacity: 1;
+    background: rgba(40, 255, 155, 0.35) !important;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(40, 255, 155, 0.8);
 }
 
-/* ==========================================
-   BOTÕES PLAYSTATION
-   X / CÍRCULO / QUADRADO / TRIÂNGULO
-   ========================================== */
-
-.custom .abxy {
-  position: absolute;
-  left: 1060px;
-  top: 135px;
-  width: 390px;
-  height: 365px;
+/* BOTÕES SUPERIORES L1 E R1 */
+.ds4 .bumpers {
+    position: absolute;
+    width: 640px;
+    height: 55px;
+    left: 180px;
+    top: 0;
 }
 
-.custom .button {
-  position: absolute;
-  width: 105px;
-  height: 105px;
-  border-radius: 50%;
-  opacity: 1;
-  background: transparent !important;
-  box-shadow: none;
-  z-index: 5;
+.ds4 .bumper {
+    width: 180px;
+    height: 55px;
+    background: transparent !important;
+    opacity: 0;
 }
 
-/* SÍMBOLOS BRANCOS */
-
-.custom .button::after {
-  position: absolute;
-  inset: 0;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  color: #ffffff;
-  font-family: Arial, sans-serif;
-  font-size: 54px;
-  font-weight: bold;
-  line-height: 1;
-
-  text-shadow: 0 1px 4px rgba(0, 0, 0, .85);
-
-  pointer-events: none;
+.ds4 .bumper.pressed {
+    opacity: 1;
+    background: rgba(40, 255, 155, 0.3) !important;
+    box-shadow: 0 0 15px rgba(40, 255, 155, 0.8);
 }
 
-/* X - CRUZ */
-
-.custom .button.a::after {
-  content: "×";
+/* GATILHOS L2 E R2 */
+.ds4 .triggers {
+    position: absolute;
+    width: 640px;
+    height: 90px;
+    left: 180px;
+    top: 0;
 }
 
-/* CÍRCULO */
-
-.custom .button.b::after {
-  content: "○";
+.ds4 .trigger {
+    width: 100px;
+    height: 90px;
+    background: transparent !important;
+    opacity: 0;
 }
 
-/* QUADRADO */
-
-.custom .button.x::after {
-  content: "□";
+.ds4 .trigger.right {
+    background-position: 0 0;
 }
 
-/* TRIÂNGULO */
-
-.custom .button.y::after {
-  content: "△";
+.ds4 .trigger.pressed {
+    opacity: 1;
+    background: rgba(40, 255, 155, 0.3) !important;
+    box-shadow: 0 0 18px rgba(40, 255, 155, 0.8);
 }
 
-/* POSIÇÕES DOS BOTÕES */
-
-.custom .a {
-  left: 145px;
-  top: 245px;
+/* TOUCHPAD */
+.ds4 .touchpad {
+    position: absolute;
+    width: 400px;
+    height: 220px;
+    left: 300px;
+    top: 20px;
+    background: transparent;
 }
 
-.custom .b {
-  left: 265px;
-  top: 125px;
+.ds4 .touchpad.pressed {
+    background: rgba(40, 255, 155, 0.12) !important;
 }
 
-.custom .x {
-  left: 25px;
-  top: 125px;
+/* SHARE E OPTIONS */
+.ds4 .arrows {
+    position: absolute;
+    width: 150px;
+    height: 50px;
+    left: 425px;
+    top: 360px;
 }
 
-.custom .y {
-  left: 145px;
-  top: 5px;
+.ds4 .back,
+.ds4 .start {
+    width: 55px;
+    height: 45px;
+    background: transparent !important;
+    opacity: 0;
 }
 
-/* EFEITO VERDE AO PRESSIONAR */
-
-.custom .button.pressed {
-  opacity: 1;
-  background: rgba(40, 255, 155, .48) !important;
-
-  box-shadow:
-    0 0 24px rgba(40, 255, 155, .95),
-    inset 0 0 12px rgba(255, 255, 255, .7);
+.ds4 .back.pressed,
+.ds4 .start.pressed {
+    opacity: 1;
+    background: rgba(40, 255, 155, 0.35) !important;
+    box-shadow: 0 0 12px rgba(40, 255, 155, 0.8);
 }
 
-/* ==========================================
-   ANALÓGICOS
-   ========================================== */
-
-.custom .sticks {
-  position: absolute;
-  left: 405px;
-  top: 425px;
-  width: 725px;
-  height: 210px;
-}
-
-.custom .stick {
-  position: absolute;
-  width: 190px;
-  height: 190px;
-
-  border: 5px solid rgba(35, 255, 160, .42);
-  border-radius: 50%;
-
-  background: radial-gradient(
-    circle,
-    rgba(0,0,0,.05) 42%,
-    rgba(25,255,150,.25) 68%,
-    rgba(25,255,150,.05) 100%
-  );
-
-  box-shadow: 0 0 14px rgba(30,255,150,.45);
-}
-
-.custom .stick.left {
-  left: 0;
-  top: 0;
-}
-
-.custom .stick.right {
-  right: 0;
-  top: 0;
-}
-
-.custom .stick.pressed {
-  border-color: rgba(110,255,190,.95);
-  box-shadow: 0 0 25px rgba(30,255,150,.9);
-}
-
-/* ==========================================
-   TOUCHPAD / OPTIONS / SHARE
-   ========================================== */
-
-.custom .arrows {
-  position: absolute;
-  left: 690px;
-  top: 580px;
-  width: 160px;
-  height: 70px;
-}
-
-.custom .back,
-.custom .start {
-  width: 55px;
-  height: 55px;
-  opacity: 0;
-}
-
-.custom .back.pressed,
-.custom .start.pressed {
-  opacity: .35;
-  background: rgba(40,255,155,.5) !important;
-  border-radius: 12px;
-}
-
-/* INDICADORES */
-
-.custom .quadrant {
-  display: none;
-}
-
-/* ==========================================
-   LUKXNZ - SIMBOLOS PLAYSTATION BRANCOS
-   ========================================== */
-
-/* Mantém os quatro botões visíveis */
-.custom .button {
-  opacity: 1 !important;
-  background: transparent !important;
-  position: absolute;
-}
-
-/* Desenha os símbolos */
-.custom .button::after {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  color: #ffffff;
-  font-family: Arial, sans-serif;
-  font-size: 54px;
-  font-weight: bold;
-
-  text-shadow: 0 1px 5px #000000;
-  pointer-events: none;
-}
-
-/* X - Cruz */
-.custom .button.a::after {
-  content: "×";
-}
-
-/* Círculo */
-.custom .button.b::after {
-  content: "○";
-}
-
-/* Quadrado */
-.custom .button.x::after {
-  content: "□";
-}
-
-/* Triângulo */
-.custom .button.y::after {
-  content: "△";
-}
-
-/* Mantém o brilho verde ao pressionar */
-.custom .button.pressed {
-  opacity: 1 !important;
-  background: rgba(40, 255, 155, .58) !important;
-  box-shadow:
-    0 0 24px rgba(40, 255, 155, .95),
-    inset 0 0 12px rgba(255,255,255,.7);
+/* OCULTAR INDICADOR DE CONEXÃO */
+.ds4 .quadrant {
+    display: none;
 }
